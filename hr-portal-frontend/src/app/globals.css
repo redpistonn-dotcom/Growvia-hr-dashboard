@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), Georgia, serif;
+
+  --color-canvas: #f2f6f4;
+  --color-surface: #ffffff;
+  --color-ink: #0c1411;
+  --color-muted: #52625b;
+  --color-line: #dae4df;
+  --color-field: #84988f;
+
+  /* Taken from the Growvia logo */
+  --color-night: #0c0d12;
+  --color-brand: #00704f;
+  --color-brand-dark: #00523a;
+  --color-brand-soft: #dbf6e8;
+  --color-leaf: #00a36c;
+  --color-mint: #7eebb4;
+
+  /* Status colours */
+  --color-amber: #eda42a;
+  --color-amber-ink: #805000;
+  --color-amber-soft: #fdf0d5;
+  --color-red-ink: #a8261d;
+  --color-red-soft: #fbe5e2;
+  --color-blue: #4f83cf;
+  --color-blue-ink: #24508f;
+  --color-blue-soft: #e2ebf9;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+button:not(:disabled),
+summary,
+select {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+dialog::backdrop {
+  background: rgb(12 13 18 / 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* When a table has less than 860px, each row becomes a small card with labelled values.
+   Cell classes use the same limit through @max-[860px]. */
+@container (width < 860px) {
+  .stack-table thead {
+    display: none;
+  }
+  .stack-table tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem 1rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--color-line);
+  }
+  .stack-table tr:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .stack-table td {
+    display: block;
+    width: auto;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    text-align: left;
+  }
+  .stack-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    font-weight: 400;
+  }
+  .stack-table td[data-wide] {
+    grid-column: 1 / -1;
+  }
+}
+
+@container (560px <= width < 860px) {
+  .stack-table tr {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* "Save as PDF" prints only the open payslip. */
+@media print {
+  body {
+    background: white;
+  }
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  dialog[open] {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    max-width: none;
+    max-height: none;
+    width: 100%;
+    overflow: visible;
+    box-shadow: none;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
